@@ -9,7 +9,7 @@ Use `@cosmicjs/cli` when you have a terminal. Prefer MCP when you only have MCP 
 
 Install: `npm install -g @cosmicjs/cli` or `bun add -g @cosmicjs/cli`. Confirm with `cosmic --version`. Current docs assume 1.25.0 or later.
 
-Always pass `--json` on data and mutation commands. Pass `--yes` when a command would otherwise prompt.
+Always pass `--json` on data and mutation commands. Pass `--yes` when a non-billing command would otherwise prompt, such as creating a repository. Never pass `--yes` on a billing command unless the human approved that charge.
 
 ## CLI or MCP
 
@@ -19,7 +19,7 @@ Always pass `--json` on data and mutation commands. Pass `--yes` when a command 
 | No account, and you have a terminal | `cosmic agent-signup` |
 | MCP client, no terminal | MCP. Signup: `https://mcp.cosmicjs.com/v1/agent` |
 | Existing bucket in an MCP client | MCP bucket endpoint with browser login or a project token |
-| Payment link, and you have a terminal | `cosmic upgrade --json` or `cosmic billing ... --json` |
+| Payment link, and you have a terminal | `cosmic upgrade <plan> --json` or `cosmic billing buy-tokens --pack ... --json`. Do not add `--yes`. |
 | Payment link, MCP only | Account MCP endpoint |
 
 Do not mix both for the same write unless you are recovering from a missing tool.
@@ -83,11 +83,14 @@ cosmic login --token cos_YOUR_ACCOUNT_TOKEN
 cosmic upgrade team --json
 ```
 
-`--json` returns `payment_url`. Send that link to the account owner. Then run the `check_command` from the same JSON. Creating a link charges nothing.
+`--json` without `--yes` returns `payment_url` and charges nothing. Send that link to the account owner. Then run the `check_command` from the same JSON.
+
+`--yes` on `cosmic upgrade` or `cosmic billing` can charge the card on file. Do not pass `--yes` on a billing command unless the human approved that charge. `--link` also forces a payment link.
 
 ## Rules
 
 - Ask for `human_email`. Never guess it.
 - Give the human `dashboard_url` after verify.
+- Never pass `--yes` on a billing command unless the human approved that charge.
 - Never commit tokens or bucket keys.
 - Full command list: https://github.com/cosmicjs/cli/blob/main/docs/CLI_REFERENCE.md
