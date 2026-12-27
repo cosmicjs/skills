@@ -80,7 +80,7 @@ await fetch('https://dapi.cosmicjs.com/v3/agents/verify', {
 });
 ```
 
-After this returns 200, the bucket is on standard free-tier limits and `cosmic.ai.*` works.
+After this returns 200, the bucket is on standard free-tier limits and `cosmic.ai.*` works. The JSON includes `dashboard_url`. Give that link to the human. Do not open it yourself.
 
 ### Status & recovery
 
