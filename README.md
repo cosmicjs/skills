@@ -12,6 +12,11 @@ npx skills add cosmicjs/skills
 
 Works with: Cursor, Claude Code, GitHub Copilot, Windsurf, Gemini, and [16+ other agents](https://skills.sh).
 
+## Skills
+
+- [`cosmic`](cosmic/SKILL.md): JavaScript SDK, content modeling, and agent signup
+- [`cosmic-cli`](cosmic-cli/SKILL.md): CLI for coding agents with a terminal
+
 ## What This Skill Covers
 
 - **SDK-first development** with `@cosmicjs/sdk`
