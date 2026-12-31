@@ -246,9 +246,11 @@ await cosmic.objectTypes.insertOne({
 | `textarea` | Multi-line text | `string` |
 | `markdown` | Markdown editor | `string` |
 | `rich-text` | Rich text editor (preferred for long-form) | `string` (markdown + tokens) |
-| `html-textarea` | Rich HTML editor (deprecated, use `rich-text`) | `string` |
+| `html` | Exact HTML markup, stored as sent (imports, embeds) | `string` |
+| `html-textarea` | Legacy rich HTML editor (deprecated) | `string` |
 | `number` | Numeric value | `number` |
 | `date` | Date picker | `"YYYY-MM-DD"` |
+| `datetime` | Date and time, stored in UTC | ISO 8601, e.g. `"2026-01-31T09:30:00-05:00"` |
 | `switch` | Boolean toggle | `true/false` |
 | `select` | Single selection (preferred) | `string` |
 | `multi-select` | Multiple selection | `string[]` |
@@ -264,7 +266,7 @@ await cosmic.objectTypes.insertOne({
 | `repeater` | Repeatable group | `array` |
 | `parent` | Nested group | `object` |
 
-A `rich-text` value is markdown prose plus optional `{{name /}}` block tokens that reference existing bucket-defined blocks, and may embed an existing object inline with `{{object type="type-slug" id="OBJECT_ID" slug="object-slug" /}}` (existing objects only; never invent ids). `object`/`objects` are reserved block names. Prefer `rich-text` over the deprecated `html-textarea` for new long-form fields.
+A `rich-text` value is markdown prose plus optional `{{name /}}` block tokens that reference existing bucket-defined blocks, and may embed an existing object inline with `{{object type="type-slug" id="OBJECT_ID" slug="object-slug" /}}` (existing objects only; never invent ids). `object`/`objects` are reserved block names. Prefer `rich-text` over the deprecated `html-textarea` for new long-form fields. Use `html` only to keep existing markup exactly as it is, and `datetime` instead of `date` when the time of day matters.
 
 ## Metafield Validation
 
